@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vini's Editing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#111111;
+    --text:#f5f5f5;
+    --text-dim:#9a9a9a;
+    --line: rgba(255,255,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:#c7b58d;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height:1.4;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 32px;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+  }
+  .logo img{height:28px;width:auto;display:block;}
+  .nav-links{display:flex;gap:12px;}
+  header a.btn{
+    padding:10px 20px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:500;
+    border:1px solid rgba(255,255,255,0.2);
+    transition:all .2s ease;
+    backdrop-filter: blur(6px);
+  }
+  header a.primary{
+    background:#f5f5f5;
+    color:#0a0a0a;
+    border-color:#f5f5f5;
+  }
+  header a.secondary{
+    color:#f5f5f5;
+  }
+  header a.primary:hover{background:#d9d9d9;}
+  header a.secondary:hover{background:rgba(255,255,255,0.08);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 32px 60px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    background-image:url('assets/background_png.jpeg');
+    background-size:cover;
+    background-position:center 35%;
+    filter:brightness(0.5) saturate(1.05);
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(10,10,10,1) 5%, rgba(10,10,10,0.15) 55%, rgba(10,10,10,0.55) 100%);
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1280px;
+    width:100%;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+  }
+  .hero-content{max-width:560px;}
+  .eyebrow{
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:12px;
+    color:#c7b58d;
+    margin-bottom:18px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-family: 'Anton', 'Helvetica Neue', Arial, sans-serif;
+    font-size:clamp(60px, 10vw, 128px);
+    line-height:0.92;
+    font-weight:400;
+    letter-spacing:-1px;
+    text-transform:uppercase;
+    color:#f5f5f5;
+  }
+  .hero h1 .sub{
+    display:block;
+    font-size:0.92em;
+    font-weight:400;
+    letter-spacing:0px;
+    color:#c7b58d;
+    margin-top:2px;
+  }
+  .hero p{
+    margin-top:24px;
+    font-size:18px;
+    color:#c7b58d;
+    max-width:480px;
+    font-weight:300;
+  }
+
+  /* SHOWREEL */
+  .showreel{
+    position:relative;
+    flex:0 0 auto;
+    width:min(46vw, 620px);
+    aspect-ratio:8/5;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg-2);
+    border:1px solid rgba(255,255,255,0.12);
+    cursor:pointer;
+    box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  }
+  .showreel img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .showreel:hover img{transform:scale(1.05);}
+  .showreel video{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .showreel iframe{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    border:0;
+  }
+  .showreel .play-btn{
+    width:76px;height:76px;
+  }
+  .showreel .play-btn svg{width:26px;height:26px;}
+  .showreel-label{
+    position:absolute;
+    bottom:16px;left:16px;
+    z-index:2;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:#c7b58d;
+    background:rgba(0,0,0,0.5);
+    padding:6px 12px;
+    border-radius:20px;
+  }
+
+  /* SECTIONS */
+  section{padding:110px 32px;}
+  .section-label{
+    text-align:center;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:24px;
+    color:#c7b58d;
+    font-weight:800;
+    margin-bottom:60px;
+  }
+  .group-title{
+    font-size:28px;
+    font-weight:700;
+    margin:60px auto 28px;
+    max-width:1200px;
+  }
+  .group-title:first-of-type{margin-top:0;}
+
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .video-card{
+    position:relative;
+    aspect-ratio:16/9;
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--bg-2);
+    cursor:pointer;
+    border:1px solid var(--line);
+  }
+  .video-grid.short .video-card{aspect-ratio:9/16;}
+  .video-card img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .video-card:hover img{transform:scale(1.06);}
+  .video-card iframe{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    border:0;
+  }
+  .play-btn{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:60px;height:60px;
+    border-radius:50%;
+    background:rgba(0,0,0,0.55);
+    border:1px solid rgba(255,255,255,0.5);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .video-card:hover .play-btn{transform:translate(-50%,-50%) scale(1.1); background:rgba(0,0,0,0.75);}
+  .play-btn svg{width:20px;height:20px;fill:#fff;margin-left:3px;}
+
+  /* CONTACT */
+  .contact{
+    position:relative;
+    text-align:center;
+    padding:140px 32px;
+    overflow:hidden;
+  }
+  .contact-bg{
+    position:absolute;inset:0;
+    background-image:url('assets/background_png.jpeg');
+    background-size:cover;
+    background-position:center;
+    filter:brightness(0.28);
+  }
+  .contact-content{position:relative;z-index:2;}
+  .contact h2{
+    font-size:clamp(36px,6vw,64px);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:-1px;
+  }
+  .contact p{
+    margin-top:16px;
+    color:#c7b58d;
+    font-size:16px;
+  }
+  .contact-links{
+    margin-top:36px;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact-links a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 30px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.25);
+    font-size:14px;
+    font-weight:600;
+    transition:all .2s ease;
+    background:rgba(255,255,255,0.03);
+  }
+  .contact-links a img{height:18px;width:18px;}
+  .contact-links a:hover{background:#fff;color:#0a0a0a;}
+  .contact-links a:hover img.icon-white{filter:invert(1);}
+
+  footer{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:24px;
+    color:#c7b58d;
+    font-size:12px;
+    border-top:1px solid var(--line);
+  }
+  footer img{height:16px;opacity:0.6;}
+
+  @media (max-width:900px){
+    .video-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-inner{flex-direction:column;text-align:center;}
+    .hero-content{max-width:100%;}
+    .hero p{margin-left:auto;margin-right:auto;}
+    .showreel{width:100%;max-width:560px;}
+  }
+  @media (max-width:600px){
+    .video-grid{grid-template-columns:1fr;}
+    header{padding:18px;gap:8px;}
+    header a{padding:8px 14px;font-size:13px;}
+    section{padding:70px 18px;}
+    .hero{padding:110px 18px 50px;}
+    .logo img{height:22px;}
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-scale{
+    opacity:0;
+    transform:scale(0.82);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal-scale.is-visible{
+    opacity:1;
+    transform:scale(1);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-scale{
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo"><img src="assets/LOGO.svg" alt="Vini Editor Logo"></a>
+  <div class="nav-links">
+    <a href="#contact" class="btn secondary" data-i18n="nav_hire">Hire Me</a>
+    <a href="#work" class="btn primary" data-i18n="nav_work">View My Work</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow reveal" data-i18n="eyebrow">Video Editing Portfolio</div>
+      <h1 class="reveal">VINI<span class="sub">EDITOR</span></h1>
+      <p class="reveal" data-i18n="hero_desc">I'm a Video Editor with 5+ years of experience, taking your content to the next level.</p>
+    </div>
+    <div class="showreel reveal" id="showreel"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-label reveal" data-i18n="selected_work">Selected Work</div>
+
+  <h3 class="group-title reveal" data-i18n="long_form">Long/Mid-Form</h3>
+  <div class="video-grid" id="long-grid"></div>
+
+  <h3 class="group-title reveal" data-i18n="short_form">Short-Form</h3>
+  <div class="video-grid short" id="short-grid"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-content">
+    <h2 class="reveal" data-i18n="contact_title">Interested?</h2>
+    <p class="reveal" data-i18n="contact_desc">Contact me by any of the methods below:</p>
+    <div class="contact-links reveal">
+      <a href="https://x.com/vinidoesedits" target="_blank" rel="noopener">
+        <img src="assets/X_icon.svg" alt="X"> <span data-i18n="contact_x">Twitter/X</span>
+      </a>
+      <a href="https://discord.com/users/482200886664495111" target="_blank" rel="noopener">
+        <img src="assets/discord-icon-svgrepo-com.svg" alt="Discord"> <span data-i18n="contact_discord">Discord</span>
+      </a>
+      <a href="mailto:contact@example.com">
+        <img class="icon-white" src="assets/email-svgrepo-com.svg" alt="Email" style="filter:invert(1)"> <span data-i18n="contact_email">Email</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <img src="assets/LOGO.svg" alt="Vini Editor Logo"> <span data-i18n="footer_text">Vini's Editing Portfolio</span>
+</footer>
+
+<script>
+  const longForm = [
+    { id: "SpXJkhErqAo", params: "si=VBlJ-vmdJ9qDMOfw" },
+    { id: "ro4bGp-cgwk", params: "si=bpnM6SE3rkq3MK3A" },
+    { id: "X_7ar9hhXHo", params: "si=KKz3b7_vKKtBRJbZ" },
+    { id: "LxzU1KpQeB0", params: "v=LxzU1KpQeB0" },
+    { id: "k-op774JyO4", params: "" },
+    { id: "aNrPQfIQXVI", params: "" },
+  ];
+
+  const shortForm = [
+    { id: "NEI81Ld4i7o", params: "feature=share" },
+    { id: "kfcGuD6ITGg", params: "feature=share" },
+    { id: "zgdbzzDNN1Y", params: "feature=share" },
+  ];
+
+  function buildEmbedUrl(id, extra){
+    const base = `https://www.youtube.com/embed/${id}?`;
+    const common = "iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1";
+    return extra ? `${base}${extra}&${common}` : `${base}${common}`;
+  }
+
+  function playIcon(){
+    return `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+  }
+
+  function renderGrid(containerId, videos){
+    const container = document.getElementById(containerId);
+    videos.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "video-card reveal-scale";
+      card.innerHTML = `
+        <img loading="lazy" src="https://i.ytimg.com/vi_webp/${v.id}/sddefault.webp" alt="Video thumbnail">
+        <div class="play-btn">${playIcon()}</div>
+      `;
+      card.addEventListener("click", () => {
+        card.innerHTML = `<iframe src="${buildEmbedUrl(v.id, v.params)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+      container.appendChild(card);
+      revealObserver.observe(card);
+    });
+  }
+
+  // ===== REVEAL ON SCROLL =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+  renderGrid("long-grid", longForm);
+  renderGrid("short-grid", shortForm);
+
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // ===== SHOWREEL =====
+  // type: "local"   -> usa um arquivo de vídeo hospedado no seu site (pasta assets/)
+  // type: "youtube" -> usa um vídeo embutido do YouTube (como os outros cards)
+  const showreelVideo = {
+    type: "youtube", // troque para "local" depois de adicionar seu arquivo de vídeo em assets/
+    src: "assets/showreel.mp4",     // troque pelo caminho do seu arquivo de vídeo
+    poster: "assets/background_png.jpeg", // imagem de capa exibida antes de dar play
+    youtubeId: "SpXJkhErqAo",
+    youtubeParams: "si=VBlJ-vmdJ9qDMOfw",
+  };
+
+  const reel = document.getElementById("showreel");
+
+  if (showreelVideo.type === "local") {
+    reel.innerHTML = `
+      <video poster="${showreelVideo.poster}" preload="metadata" playsinline>
+        <source src="${showreelVideo.src}" type="video/mp4">
+      </video>
+      <div class="play-btn">${playIcon()}</div>
+      <div class="showreel-label">Showreel</div>
+    `;
+    const video = reel.querySelector("video");
+    const playBtn = reel.querySelector(".play-btn");
+    reel.addEventListener("click", () => {
+      if (video.paused) {
+        video.controls = true;
+        video.play();
+        playBtn.style.display = "none";
+      }
+    });
+  } else {
+    reel.innerHTML = `
+      <img loading="lazy" src="https://i.ytimg.com/vi_webp/${showreelVideo.youtubeId}/sddefault.webp" alt="Showreel thumbnail">
+      <div class="play-btn">${playIcon()}</div>
+      <div class="showreel-label">Showreel</div>
+    `;
+    reel.addEventListener("click", () => {
+      reel.innerHTML = `<iframe src="${buildEmbedUrl(showreelVideo.youtubeId, showreelVideo.youtubeParams)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  }
+
+  // ===== IDIOMA (detecta o navegador: pt-BR ou EN, sem opção manual) =====
+  const translations = {
+    en: {
+      nav_hire: "Hire Me",
+      nav_work: "View My Work",
+      eyebrow: "Video Editing Portfolio",
+      hero_desc: "I'm a Video Editor with 5+ years of experience, taking your content to the next level.",
+      selected_work: "Selected Work",
+      long_form: "Long/Mid-Form",
+      short_form: "Short-Form",
+      contact_title: "Interested?",
+      contact_desc: "Contact me by any of the methods below:",
+      contact_x: "Twitter/X",
+      contact_discord: "Discord",
+      contact_email: "Email",
+      footer_text: "Vini's Editing Portfolio",
+    },
+    pt: {
+      nav_hire: "Contrate-me",
+      nav_work: "Ver Meu Trabalho",
+      eyebrow: "Portfólio de Edição de Vídeo",
+      hero_desc: "Sou um Editor de Vídeos com mais de 5 anos de experiência, elevando seus vídeos para outro nível.",
+      selected_work: "Trabalhos Selecionados",
+      long_form: "Vídeos Longos",
+      short_form: "Vídeos Curtos",
+      contact_title: "Interessado?",
+      contact_desc: "Entre em contato por qualquer um dos métodos abaixo:",
+      contact_x: "Twitter/X",
+      contact_discord: "Discord",
+      contact_email: "E-mail",
+      footer_text: "Portfólio de Edição do Vini",
+    },
+  };
+
+  function applyLanguage(lang){
+    const dict = translations[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  }
+
+  const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+  const detectedLang = browserLang.startsWith("pt") ? "pt" : "en";
+  applyLanguage(detectedLang);
+</script>
+
+</body>
+</html>
